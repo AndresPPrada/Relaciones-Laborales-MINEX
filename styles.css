@@ -192,3 +192,40 @@ body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-
 #disciplinaryDetailFields .field textarea{min-height:132px;line-height:1.5;padding:11px 12px;resize:vertical}
 #disciplinaryDetailFields .discipline-wide textarea{min-height:112px}
 @media(max-width:760px){#disciplinaryDetailFields>.disciplinary-grid{grid-template-columns:1fr;gap:13px}#disciplinaryDetailFields .discipline-wide{grid-column:auto}}
+
+/* MINEX v27.47 — Panel visual de indicadores disciplinarios */
+.discipline-filter{margin-bottom:15px}
+.discipline-filter .filter-card-head{align-items:center}
+.discipline-year-select{display:flex;align-items:center;gap:9px;padding-right:18px}
+.discipline-year-select label{font-size:11px;font-weight:800;color:#667085}
+.discipline-year-select select{min-width:105px;padding:9px 30px 9px 11px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#172033;font-weight:700}
+.discipline-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 16px}
+.discipline-kpi{background:#fff;border:1px solid #e4e9ef;border-radius:13px;padding:17px 18px;box-shadow:0 2px 8px rgba(15,23,42,.04);border-top:3px solid #64748b}
+.discipline-kpi:nth-child(1){border-top-color:#2563eb}.discipline-kpi:nth-child(2){border-top-color:#16a34a}.discipline-kpi:nth-child(3){border-top-color:#d97706}.discipline-kpi:nth-child(4){border-top-color:#475569}
+.discipline-kpi span,.discipline-kpi small{display:block;color:#667085;font-size:11px}
+.discipline-kpi strong{display:block;font-size:29px;line-height:1.2;color:#172033;margin:7px 0 4px;font-variant-numeric:tabular-nums}
+.discipline-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:16px}
+.discipline-chart-grid .panel{min-width:0}
+.discipline-chart-bars{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.discipline-chart-row{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(70px,2fr) 35px;gap:10px;align-items:center}
+.discipline-chart-label{font-size:11px;line-height:1.35;font-weight:650;color:#344054;overflow-wrap:anywhere}
+.discipline-chart-track{height:13px;background:#edf1f5;border-radius:20px;overflow:hidden}
+.discipline-chart-track span{display:block;height:100%;min-width:0;border-radius:20px;background:#356ac3}
+.discipline-chart-row strong{font-size:12px;text-align:right;color:#172033;font-variant-numeric:tabular-nums}
+.discipline-annual-chart{display:flex;flex-direction:column;gap:14px}
+.discipline-annual-row{display:grid;grid-template-columns:45px minmax(0,1fr);gap:10px;align-items:center}
+.discipline-annual-row>strong{font-size:12px;color:#344054}
+.discipline-annual-bars{display:flex;flex-direction:column;gap:7px}
+.discipline-annual-line{display:grid;grid-template-columns:75px minmax(45px,1fr) 28px;gap:8px;align-items:center}
+.discipline-annual-line>span{font-size:10px;color:#667085}
+.discipline-annual-line>i{height:9px;background:#edf1f5;border-radius:20px;overflow:hidden}
+.discipline-annual-line>i>b{display:block;height:100%;border-radius:20px}
+.discipline-annual-line>i>b.started{background:#356ac3}
+.discipline-annual-line>i>b.decisions{background:#16a36a}
+.discipline-annual-line>em{font-style:normal;text-align:right;font-size:11px;font-weight:700;color:#344054}
+.discipline-chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin:15px 0 0 55px}
+.discipline-chart-legend span{display:flex;align-items:center;gap:6px;font-size:10px;color:#667085}
+.discipline-chart-legend i{width:9px;height:9px;border-radius:3px;background:#356ac3}
+.discipline-chart-legend i.decisions{background:#16a36a}
+@media(max-width:900px){.discipline-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-chart-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.discipline-kpi{padding:13px}.discipline-kpi strong{font-size:24px}.discipline-chart-row{grid-template-columns:minmax(90px,1.1fr) minmax(55px,1.5fr) 28px;gap:7px}.discipline-filter .filter-card-head{align-items:flex-start;flex-direction:column;gap:12px}.discipline-year-select{padding:0 15px 14px}}
