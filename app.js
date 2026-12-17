@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.49';
+const APP_VERSION='27.50';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -553,7 +553,7 @@ function updateCaseDerivedFields(form){if(!form)return;const close=form.querySel
 function bindCaseForm(existingId, reviewId=null){
  const form=document.getElementById('caseForm');
  const requirement=form.querySelector('[name="REQUERIMIENTO"]');
- const toggleConflictFields=()=>{const active=norm(requirement?.value)==='GESTION DE CONFLICTOS Y DISCIPLINA',section=document.getElementById('conflictDisciplineFields'),type=form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.value||'',disciplinary=active&&type==='Proceso disciplinario',detail=document.getElementById('disciplinaryDetailFields'),other=document.getElementById('conflictOtherFields'),generalFollow=document.getElementById('generalFollowFields'),disciplineFollow=document.getElementById('disciplineFollowFields');if(section)section.style.display=active?'':'none';if(detail)detail.style.display=disciplinary?'':'none';if(other)other.style.display=active&&type==='Otra'?'':'none';if(generalFollow)generalFollow.style.display=disciplinary?'none':'';if(disciplineFollow)disciplineFollow.style.display=disciplinary?'':''};
+ const toggleConflictFields=()=>{const active=norm(requirement?.value)==='GESTION DE CONFLICTOS Y DISCIPLINA',section=document.getElementById('conflictDisciplineFields'),type=form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.value||'',disciplinary=active&&type==='Proceso disciplinario',otherType=active&&type==='Otra',detail=document.getElementById('disciplinaryDetailFields'),other=document.getElementById('conflictOtherFields'),generalFollow=document.getElementById('generalFollowFields'),disciplineFollow=document.getElementById('disciplineFollowFields');const show=(el,visible)=>{if(!el)return;el.style.display=visible?'':'none';el.querySelectorAll('input,select,textarea,button').forEach(control=>{control.disabled=!visible})};show(section,active);show(detail,disciplinary);show(other,otherType);show(generalFollow,!disciplinary);show(disciplineFollow,disciplinary)};
  requirement?.addEventListener('change',toggleConflictFields);form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.addEventListener('change',toggleConflictFields);toggleConflictFields();
  updateCaseDerivedFields(form);
  form.onsubmit=async e=>{
@@ -565,7 +565,7 @@ function bindCaseForm(existingId, reviewId=null){
   for(const k of ['FECHA','FECHA LÍMITE LEGAL','FECHA DE SEGUIMIENTO','FECHA DE CIERRE']) d[k]=parseDateValue(d[k]);
   d['CENTRO DE TRABAJO']=normalizeWorkCenter(d['CENTRO DE TRABAJO']);
   const isConflictCase=norm(d.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA';
-  if(!isConflictCase){for(const key of ['TIPO_GESTION_CONFLICTO','DISCIPLINA_FECHA_DECISION','DISCIPLINA_MOTIVO_CITACION','DISCIPLINA_DESARROLLO','DISCIPLINA_DECISION','DISCIPLINA_FUNDAMENTO_DECISION','CONFLICTO_OTRA_DESCRIPCION','DISCIPLINA_TIPO_FALTA'])d[key]=''}else{d.DISCIPLINA_FECHA_DECISION=parseDateValue(d.DISCIPLINA_FECHA_DECISION);if(d.TIPO_GESTION_CONFLICTO!=='Proceso disciplinario'){for(const key of ['DISCIPLINA_MOTIVO_CITACION','DISCIPLINA_DESARROLLO','DISCIPLINA_DECISION','DISCIPLINA_FUNDAMENTO_DECISION','DISCIPLINA_TIPO_FALTA'])d[key]=''}if(d.TIPO_GESTION_CONFLICTO!=='Otra')d.CONFLICTO_OTRA_DESCRIPCION=''}
+  if(!isConflictCase){for(const key of ['TIPO_GESTION_CONFLICTO','DISCIPLINA_FECHA_DECISION','DISCIPLINA_MOTIVO_CITACION','DISCIPLINA_DESARROLLO','DISCIPLINA_DECISION','DISCIPLINA_FUNDAMENTO_DECISION','CONFLICTO_OTRA_DESCRIPCION','DISCIPLINA_TIPO_FALTA'])delete d[key]}else{d.DISCIPLINA_FECHA_DECISION=parseDateValue(d.DISCIPLINA_FECHA_DECISION);if(d.TIPO_GESTION_CONFLICTO!=='Proceso disciplinario'){for(const key of ['DISCIPLINA_MOTIVO_CITACION','DISCIPLINA_DESARROLLO','DISCIPLINA_DECISION','DISCIPLINA_FUNDAMENTO_DECISION','DISCIPLINA_TIPO_FALTA'])d[key]=''}if(d.TIPO_GESTION_CONFLICTO!=='Otra')d.CONFLICTO_OTRA_DESCRIPCION=''}
   d.ESTADO=d['FECHA DE CIERRE']?'CERRADO':'EN SEGUIMIENTO';
   d['MES CIERRE']=d['FECHA DE CIERRE']?autoMonthAbbr(d['FECHA DE CIERRE']):'';
   d['DIAS ACUMULADOS DEL PROCESO']=inclusiveDays(d.FECHA,d['FECHA DE CIERRE']);
