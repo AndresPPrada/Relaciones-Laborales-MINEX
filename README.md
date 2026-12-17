@@ -1,8 +1,8 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.44 — 17/12/2026
+## Versión actual: V27.45 — 17/12/2026
 
-## V27.44 — Indicadores disciplinarios ampliados
+## V27.45 — Indicadores disciplinarios ampliados
 - Se agregan las decisiones «Suspensión hasta por 2 meses» y «Cierre de caso sin sanción».
 - Se incorpora el campo «Tipo de falta» en la ficha del proceso disciplinario.
 - El tablero muestra indicadores por área, decisión y tipo de falta para el año seleccionado, además de un comparativo anual de procesos iniciados y decisiones emitidas.
