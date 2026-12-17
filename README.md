@@ -1,6 +1,6 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.64 — 17/12/2026
+## Versión actual: V27.65 — 17/12/2026
 
 ## V27.64 — Indicadores visuales disciplinarios
 - Se reorganiza el panel con tarjetas KPI y gráficas de barras para decisiones, áreas y tipos de falta.
@@ -338,3 +338,9 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - Ventana móvil de 12 meses anclada en la sanción más reciente; sanciones dentro del periodo en verde y las anteriores en rojo.
 - El conteo computable suma únicamente decisiones con fecha dentro de la ventana y advierte si supera el umbral de más de tres sanciones.
 - No se alteran ni eliminan registros históricos.
+
+
+## V27.65 — Catálogo reutilizable de tipos de falta
+- El campo Tipo de falta conserva la escritura libre y ofrece sugerencias desplegables con los tipos registrados en procesos disciplinarios anteriores.
+- Al guardar un proceso con un tipo nuevo, este queda disponible automáticamente para próximos registros.
+- Las opciones se construyen a partir de los registros existentes; no se elimina ni modifica el histórico.
