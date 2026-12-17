@@ -273,3 +273,6 @@ body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-
  #disciplinaryDetailFields>.disciplinary-grid{grid-template-columns:1fr}
  #disciplineFollowFields .follow-editor-card{grid-template-columns:1fr}
 }
+
+/* V27.51: ocultamiento estricto de secciones condicionales */
+#disciplineFollowFields[hidden],#generalFollowFields[hidden],#conflictDisciplineFields[hidden],#disciplinaryDetailFields[hidden],#conflictOtherFields[hidden]{display:none!important}
