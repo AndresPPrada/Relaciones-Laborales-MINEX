@@ -229,3 +229,47 @@ body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-
 .discipline-chart-legend i.decisions{background:#16a36a}
 @media(max-width:900px){.discipline-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-chart-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.discipline-kpi{padding:13px}.discipline-kpi strong{font-size:24px}.discipline-chart-row{grid-template-columns:minmax(90px,1.1fr) minmax(55px,1.5fr) 28px;gap:7px}.discipline-filter .filter-card-head{align-items:flex-start;flex-direction:column;gap:12px}.discipline-year-select{padding:0 15px 14px}}
+
+/* V27.48 — Corregir ancho completo del bloque disciplinario dentro del formulario */
+#conflictDisciplineFields .formgrid>#disciplinaryDetailFields{
+ grid-column:1/-1;
+ width:100%;
+ min-width:0;
+}
+#conflictDisciplineFields .formgrid>#conflictOtherFields{
+ grid-column:1/-1;
+ width:100%;
+ min-width:0;
+}
+#disciplinaryDetailFields>.disciplinary-grid{
+ width:100%;
+ min-width:0;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#disciplinaryDetailFields .field{
+ width:100%;
+ min-width:0;
+}
+#disciplineFollowFields .follow-editor-card,
+#disciplineFollowFields .discipline-control-dates,
+#disciplineFollowFields .derived-case-fields{
+ width:100%;
+}
+#disciplineFollowFields .follow-editor-card{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:16px;
+ align-items:stretch;
+}
+#disciplineFollowFields .follow-current,
+#disciplineFollowFields .follow-new{
+ min-width:0;
+ width:100%;
+}
+#disciplineFollowFields .follow-current-text{
+ overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+ #disciplinaryDetailFields>.disciplinary-grid{grid-template-columns:1fr}
+ #disciplineFollowFields .follow-editor-card{grid-template-columns:1fr}
+}
