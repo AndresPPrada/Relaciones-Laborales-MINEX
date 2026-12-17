@@ -360,3 +360,7 @@ html body #caseModal .modal-actions{position:static!important;display:flex!impor
 /* V27.57 — reducir ligeramente el panel manteniendo el aprovechamiento de pantalla */
 html body #caseModal.modal-back>.modal.xwide{top:28px!important;right:28px!important;bottom:28px!important;left:28px!important;padding:20px!important}
 @media(max-width:760px){html body #caseModal.modal-back>.modal.xwide{top:6px!important;right:6px!important;bottom:6px!important;left:6px!important;padding:12px!important}}
+
+/* V27.58 — margen perimetral solicitado */
+html body #caseModal.modal-back>.modal.xwide{top:40px!important;right:40px!important;bottom:40px!important;left:40px!important;padding:20px!important}
+@media(max-width:760px){html body #caseModal.modal-back>.modal.xwide{top:8px!important;right:8px!important;bottom:8px!important;left:8px!important;padding:12px!important}}
