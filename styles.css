@@ -438,3 +438,12 @@ html body #caseModal .modal-actions{
   padding:20px!important;
  }
 }
+
+/* V27.63 — alertas del plazo disciplinario */
+.discipline-deadline-panel{margin:18px 0}
+.discipline-deadline-summary{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}
+.deadline-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.deadline-pill.overdue{background:#fee2e2;color:#991b1b}
+.deadline-pill.warning{background:#fef3c7;color:#92400e}
+.deadline-pill.safe{background:#dcfce7;color:#166534}
+.discipline-deadline-panel td small{display:inline-block;color:#64748b;margin-left:3px}
