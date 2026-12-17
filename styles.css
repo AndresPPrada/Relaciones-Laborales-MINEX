@@ -364,3 +364,66 @@ html body #caseModal.modal-back>.modal.xwide{top:28px!important;right:28px!impor
 /* V27.58 — margen perimetral solicitado */
 html body #caseModal.modal-back>.modal.xwide{top:40px!important;right:40px!important;bottom:40px!important;left:40px!important;padding:20px!important}
 @media(max-width:760px){html body #caseModal.modal-back>.modal.xwide{top:8px!important;right:8px!important;bottom:8px!important;left:8px!important;padding:12px!important}}
+
+/* V27.59 — contraste visual sobrio para el formulario de casos */
+html body #caseModal.modal-back>.modal.xwide{
+ background:#f1f4f7!important;
+ border:1px solid #d8e0e8!important;
+ box-shadow:0 18px 55px rgba(15,23,42,.20)!important;
+ color:#1f2937!important;
+}
+html body #caseModal #caseForm{background:transparent!important}
+html body #caseModal .form-section{
+ background:#fff!important;
+ border:1px solid #dce3eb!important;
+ border-radius:12px!important;
+ box-shadow:0 2px 7px rgba(15,23,42,.045)!important;
+ padding:17px!important;
+}
+html body #caseModal .form-section-title{
+ color:#243447!important;
+ padding-bottom:10px!important;
+ border-bottom:1px solid #e7ecf1!important;
+ letter-spacing:.01em;
+}
+html body #caseModal .field label{
+ color:#475569!important;
+ font-weight:650!important;
+}
+html body #caseModal .field input,
+html body #caseModal .field select,
+html body #caseModal .field textarea{
+ background:#f8fafc!important;
+ border:1px solid #cbd5e1!important;
+ border-radius:8px!important;
+ color:#1e293b!important;
+ transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+html body #caseModal .field input:focus,
+html body #caseModal .field select:focus,
+html body #caseModal .field textarea:focus{
+ background:#fff!important;
+ border-color:#64748b!important;
+ box-shadow:0 0 0 3px rgba(100,116,139,.14)!important;
+ outline:none!important;
+}
+html body #caseModal .follow-current,
+html body #caseModal .follow-new{
+ background:#f8fafc!important;
+ border:1px solid #dce3eb!important;
+ border-radius:10px!important;
+ padding:12px!important;
+}
+html body #caseModal .follow-current-text{
+ background:#fff!important;
+ border:1px solid #e2e8f0!important;
+ border-radius:8px!important;
+ padding:12px!important;
+}
+html body #caseModal .modal-actions{
+ background:#f1f4f7!important;
+ border-top:1px solid #d5dee8!important;
+}
+@media(max-width:760px){
+ html body #caseModal .form-section{padding:13px!important}
+}
