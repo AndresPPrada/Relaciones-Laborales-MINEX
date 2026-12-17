@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.64';
+const APP_VERSION='27.65';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -497,6 +497,13 @@ function fieldSelect(name,label,options=[],value=''){
 }
 function workCenterInput(value=''){const id='workCenterOptions';return `<div class="field"><label for="f_CENTRO_DE_TRABAJO">Centro de trabajo</label><input id="f_CENTRO_DE_TRABAJO" type="text" name="CENTRO DE TRABAJO" list="${id}" value="${esc(normalizeWorkCenter(value))}" placeholder="Selecciona o escribe uno nuevo" autocomplete="off"><datalist id="${id}">${unique('CENTRO DE TRABAJO').map(center=>`<option value="${esc(center)}"></option>`).join('')}</datalist></div>`}
 function caseAssigneeOptions(){return [...new Set([...Object.values(USER_DISPLAY_NAMES),state.currentEditor,...state.cases.map(x=>x.RESPONSABLE)].map(v=>String(v||'').trim()).filter(Boolean))]}
+function disciplineFaultOptions(){
+ const values=state.cases
+  .filter(row=>norm(row.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&norm(row.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO')
+  .map(row=>String(row.DISCIPLINA_TIPO_FALTA||'').trim())
+  .filter(Boolean);
+ return [...new Map(values.map(value=>[norm(value),value])).values()].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}));
+}
 function caseForm(x){
  const isEdit=!!x._id;
  const hist=Array.isArray(x.SEGUIMIENTOS_HISTORIAL)?x.SEGUIMIENTOS_HISTORIAL:[];
@@ -517,7 +524,7 @@ function caseForm(x){
   <div class="field full" id="disciplinaryDetailFields" ${isDisciplinary?'':'hidden'} style="display:${isDisciplinary?'':'none'}"><div class="disciplinary-grid">
    <div class="field"><label>Fecha de consignación / recepción del caso</label><input type="date" name="DISCIPLINA_FECHA_CONSIGNACION" value="${esc(parseDateValue(x.DISCIPLINA_FECHA_CONSIGNACION))}" title="Fecha desde la que se cuentan los 30 días hábiles."></div>
    <div class="field"><label>Fecha de decisión</label><input type="date" name="DISCIPLINA_FECHA_DECISION" value="${esc(parseDateValue(x.DISCIPLINA_FECHA_DECISION))}"></div>
-   <div class="field discipline-wide"><label>Tipo de falta</label><input type="text" name="DISCIPLINA_TIPO_FALTA" value="${esc(x.DISCIPLINA_TIPO_FALTA||'')}" placeholder="Ej. incumplimiento de horario, inobservancia de procedimiento..."></div>
+   <div class="field discipline-wide"><label>Tipo de falta</label><input type="text" name="DISCIPLINA_TIPO_FALTA" list="disciplineFaultOptions" value="${esc(x.DISCIPLINA_TIPO_FALTA||'')}" placeholder="Selecciona una opción o escribe un tipo nuevo..." autocomplete="off"><datalist id="disciplineFaultOptions">${disciplineFaultOptions().map(value=>`<option value="${esc(value)}"></option>`).join('')}</datalist><small>Los tipos nuevos quedan disponibles como sugerencias para próximos procesos una vez guardado el caso.</small></div>
    <div class="field"><label>Motivo de citación · hechos y conducta objeto de revisión</label><textarea name="DISCIPLINA_MOTIVO_CITACION" placeholder="Describe los hechos, fechas, deberes presuntamente incumplidos y motivo por el que se cita al trabajador.">${esc(disciplineMotive)}</textarea></div>
    <div class="field"><label>Desarrollo del proceso · actuaciones, descargos y pruebas</label><textarea name="DISCIPLINA_DESARROLLO" placeholder="Registra la citación, realización de descargos, versión del trabajador, pruebas recaudadas y demás actuaciones.">${esc(disciplineDevelopment)}</textarea></div>
    <div class="field"><label>Decisión</label><select name="DISCIPLINA_DECISION"><option value="">Pendiente de decisión</option>${DISCIPLINE_DECISIONS.map(v=>`<option value="${esc(v)}" ${x.DISCIPLINA_DECISION===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
