@@ -1,18 +1,18 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.49 — 17/12/2026
+## Versión actual: V27.50 — 17/12/2026
 
-## V27.49 — Indicadores visuales disciplinarios
+## V27.50 — Indicadores visuales disciplinarios
 - Se reorganiza el panel con tarjetas KPI y gráficas de barras para decisiones, áreas y tipos de falta.
 - Se incorpora comparativo anual visual de procesos iniciados y decisiones emitidas.
 - Los gráficos responden al filtro de año y muestran cifras junto a cada barra.
 
-## V27.49 — Formulario disciplinario simplificado
+## V27.50 — Formulario disciplinario simplificado
 - Para «Proceso disciplinario», se reemplaza el bloque genérico de gestión por un control específico del proceso.
 - Se conservan fecha de seguimiento, fecha de cierre, estado, mes de cierre, días acumulados e historial de seguimientos.
 - Se retiran de la vista disciplinaria los campos genéricos redundantes (detalle de solicitud, desarrollo del caso, observaciones y próximo paso); los datos históricos existentes no se eliminan.
 
-## V27.49 — Indicadores disciplinarios ampliados
+## V27.50 — Indicadores disciplinarios ampliados
 - Se agregan las decisiones «Suspensión hasta por 2 meses» y «Cierre de caso sin sanción».
 - Se incorpora el campo «Tipo de falta» en la ficha del proceso disciplinario.
 - El tablero muestra indicadores por área, decisión y tipo de falta para el año seleccionado, además de un comparativo anual de procesos iniciados y decisiones emitidas.
@@ -229,13 +229,20 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - No se modifica la lógica de revisión de duplicados ni la exportación XLSX.
 
 
-## V27.49 — Corrección de distribución del formulario disciplinario
+## V27.50 — Corrección de distribución del formulario disciplinario
 - El bloque de datos disciplinarios ahora ocupa las dos columnas disponibles del formulario.
 - Motivo de citación y desarrollo se mantienen en columnas equilibradas; tipo de falta y fundamento ocupan el ancho completo.
 - El panel de seguimiento aprovecha el ancho disponible y adapta su distribución a pantallas pequeñas.
 
 
-## V27.49 — Trazabilidad de seguimientos disciplinarios
+## V27.50 — Trazabilidad de seguimientos disciplinarios
 - Al registrar un nuevo seguimiento en un proceso disciplinario, el anterior último seguimiento se incorpora a `DISCIPLINA_DESARROLLO` con fecha y responsable.
 - El nuevo comentario pasa a ser el último seguimiento y se conserva el historial completo.
 - En procesos disciplinarios no se envía el seguimiento anterior al campo genérico `DESARROLLO DEL CASO`.
+
+
+## V27.50 — Aislamiento de secciones disciplinarias
+- Las secciones de conflictos y disciplina se muestran y habilitan solo cuando el requerimiento corresponde a Gestión de conflictos y disciplina.
+- El bloque de control disciplinario solo se muestra y habilita al seleccionar Proceso disciplinario.
+- En requerimientos distintos, los campos disciplinarios no se envían ni se sobrescriben al guardar; se preservan los datos históricos existentes.
+- Se evita que controles ocultos con nombres repetidos interfieran con fechas de seguimiento y cierre.
