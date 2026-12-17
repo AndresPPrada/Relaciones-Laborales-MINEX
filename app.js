@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.55';
+const APP_VERSION='27.56';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -535,7 +535,7 @@ function caseForm(x){
  <div class="threecol">${fieldTextarea('OBSERVACIONES','Observaciones',x.OBSERVACIONES)}${fieldTextarea('PRÓXIMO PASO','Próximo paso',x['PRÓXIMO PASO'])}${fieldInput('FECHA DE SEGUIMIENTO','Fecha de seguimiento',parseDateValue(x['FECHA DE SEGUIMIENTO']),'date')}</div>
  <div class="fourcol derived-case-fields"><div class="field"><label>Fecha de cierre</label><input type="date" name="FECHA DE CIERRE" value="${esc(parseDateValue(x['FECHA DE CIERRE']))}" onchange="updateCaseDerivedFields(this.form)" oninput="updateCaseDerivedFields(this.form)"></div><div class="field readonly-field"><label>Mes cierre <small>automático</small></label><input type="text" name="MES CIERRE" value="${esc(x['MES CIERRE']||'')}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Días acumulados <small>automático</small></label><input type="number" name="DIAS ACUMULADOS DEL PROCESO" value="${esc(x['DIAS ACUMULADOS DEL PROCESO']||0)}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Estado <small>automático</small></label><input type="text" name="ESTADO" value="${esc(statusText(x.ESTADO))}" readonly tabindex="-1"></div></div>
  <div class="fourcol">${fieldInput('VISIBLE_DASH','Visible dashboard',statusText(x.VISIBLE_DASH),'text')}${fieldInput('MATERNIDAD_DASH','Maternidad dashboard',statusText(x.MATERNIDAD_DASH),'text')}</div>
- </div></div>
+ </div>
  <div class="form-section full" id="disciplineFollowFields" ${isDisciplinary?'':'hidden'} style="display:${isDisciplinary?'':'none'}"><div class="form-section-title">Control y seguimiento del proceso disciplinario</div>
  <div class="follow-editor-card">
    <div class="follow-current"><div class="follow-current-head"><span>Último seguimiento</span><small>${last?`${esc(last.editor||'')} · ${formatDate(last.fecha)}`:'Sin seguimiento registrado'}</small></div><div class="follow-current-text">${lastText?esc(lastText):'Aún no hay un seguimiento registrado.'}</div></div>
