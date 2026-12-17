@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.52';
+const APP_VERSION='27.53';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -502,23 +502,29 @@ function caseForm(x){
  const hist=Array.isArray(x.SEGUIMIENTOS_HISTORIAL)?x.SEGUIMIENTOS_HISTORIAL:[];
  const last=hist[hist.length-1];
  const lastText=x['ÚTLIMO SEGUIMIENTO']||'';
- return `<div class="formgrid corporate-form">
+ const isConflict=norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA';
+ const isDisciplinary=isConflict&&norm(x.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO';
+ const isOther=isConflict&&norm(x.TIPO_GESTION_CONFLICTO)==='OTRA';
+ // Respaldo de lectura para procesos antiguos: conserva los campos originales.
+ const disciplineMotive=x.DISCIPLINA_MOTIVO_CITACION||x['DETALLE DE LA SOLICITUD']||'';
+ const disciplineDevelopment=x.DISCIPLINA_DESARROLLO||x['DESARROLLO DEL CASO']||'';
+ return `<div class="formgrid corporate-form case-form-layout">
  <div class="form-section"><div class="form-section-title">Información general</div>${fieldInput('ITEM','ID (automático)',x.ITEM||nextCaseId(),'text','readonly tabindex="-1" title="Asignado automáticamente"')}${fieldInput('FECHA','Fecha',parseDateValue(x.FECHA),'date')}<div class="field legal-deadline-field"><label for="f_FECHA_LIMITE_LEGAL"><strong>Fecha límite legal</strong></label><input id="f_FECHA_LIMITE_LEGAL" type="date" name="FECHA LÍMITE LEGAL" value="${esc(parseDateValue(x['FECHA LÍMITE LEGAL']))}"></div>${fieldInput('MES','Mes',x.MES,'text')}${fieldSelect('REQUERIMIENTO','Requerimiento',state.catalogs.REQUERIMIENTO||unique('REQUERIMIENTO'),x.REQUERIMIENTO)}${fieldSelect('EMP','Empresa',state.catalogs.EMP||unique('EMP'),x.EMP)}${fieldSelect('ÁREA','Área',state.catalogs['ÁREA']||unique('ÁREA'),x['ÁREA'])}</div>
  <div class="form-section"><div class="form-section-title">Persona / organización</div>${fieldInput('CEDULA','Cédula',x.CEDULA,'text','onchange="autofillEmployee(this.value)"')}${fieldInput('EMPLEADO / EMPRESA','Empleado / Empresa',x['EMPLEADO / EMPRESA'],'text','id="caseEmployee"')}${workCenterInput(x['CENTRO DE TRABAJO'])}${fieldInput('SOLICITANTE','Solicitante',x.SOLICITANTE,'text')}${fieldSelect('RESPONSABLE','Responsable asignado',caseAssigneeOptions(),x.RESPONSABLE)}${fieldSelect('PRIORIDAD','Prioridad',['URGENTE','ALTA','NORMAL'],x.PRIORIDAD||(!isEdit?'NORMAL':''))}${fieldInput('PENDIENTE POR','Pendiente por',x['PENDIENTE POR'],'text')}</div>
- <div class="form-section full" id="conflictDisciplineFields" style="display:${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'?'':'none'}">
+ <div class="form-section full" id="conflictDisciplineFields" ${isConflict?'':'hidden'} style="display:${isConflict?'':'none'}">
  <div class="form-section-title">Gestión de conflictos y disciplina</div><div class="formgrid">
-  <div class="field"><label>Tipo de gestión</label><select name="TIPO_GESTION_CONFLICTO"><option value="">Seleccionar...</option><option value="Proceso disciplinario" ${x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'selected':''}>Proceso disciplinario</option><option value="Otra" ${x.TIPO_GESTION_CONFLICTO==='Otra'?'selected':''}>Otra</option></select></div>
-  <div class="field full" id="disciplinaryDetailFields" style="display:${x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'':'none'}"><div class="disciplinary-grid">
+  <div class="field"><label>Tipo de gestión</label><select name="TIPO_GESTION_CONFLICTO"><option value="">Seleccionar...</option><option value="Proceso disciplinario" ${isDisciplinary?'selected':''}>Proceso disciplinario</option><option value="Otra" ${isOther?'selected':''}>Otra</option></select></div>
+  <div class="field full" id="disciplinaryDetailFields" ${isDisciplinary?'':'hidden'} style="display:${isDisciplinary?'':'none'}"><div class="disciplinary-grid">
    <div class="field"><label>Fecha de decisión</label><input type="date" name="DISCIPLINA_FECHA_DECISION" value="${esc(parseDateValue(x.DISCIPLINA_FECHA_DECISION))}"></div>
    <div class="field discipline-wide"><label>Tipo de falta</label><input type="text" name="DISCIPLINA_TIPO_FALTA" value="${esc(x.DISCIPLINA_TIPO_FALTA||'')}" placeholder="Ej. incumplimiento de horario, inobservancia de procedimiento..."></div>
-   <div class="field"><label>Motivo de citación · hechos y conducta objeto de revisión</label><textarea name="DISCIPLINA_MOTIVO_CITACION" placeholder="Describe los hechos, fechas, deberes presuntamente incumplidos y motivo por el que se cita al trabajador.">${esc(x.DISCIPLINA_MOTIVO_CITACION||'')}</textarea></div>
-   <div class="field"><label>Desarrollo del proceso · actuaciones, descargos y pruebas</label><textarea name="DISCIPLINA_DESARROLLO" placeholder="Registra la citación, realización de descargos, versión del trabajador, pruebas recaudadas y demás actuaciones.">${esc(x.DISCIPLINA_DESARROLLO||'')}</textarea></div>
+   <div class="field"><label>Motivo de citación · hechos y conducta objeto de revisión</label><textarea name="DISCIPLINA_MOTIVO_CITACION" placeholder="Describe los hechos, fechas, deberes presuntamente incumplidos y motivo por el que se cita al trabajador.">${esc(disciplineMotive)}</textarea></div>
+   <div class="field"><label>Desarrollo del proceso · actuaciones, descargos y pruebas</label><textarea name="DISCIPLINA_DESARROLLO" placeholder="Registra la citación, realización de descargos, versión del trabajador, pruebas recaudadas y demás actuaciones.">${esc(disciplineDevelopment)}</textarea></div>
    <div class="field"><label>Decisión</label><select name="DISCIPLINA_DECISION"><option value="">Pendiente de decisión</option>${DISCIPLINE_DECISIONS.map(v=>`<option value="${esc(v)}" ${x.DISCIPLINA_DECISION===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
    <div class="field discipline-wide"><label>Fundamento de la decisión · por qué se adoptó</label><textarea name="DISCIPLINA_FUNDAMENTO_DECISION" placeholder="Explica los hechos acreditados, pruebas valoradas, argumentos considerados y normas internas aplicadas.">${esc(x.DISCIPLINA_FUNDAMENTO_DECISION||'')}</textarea></div>
   </div></div>
-  <div class="field full" id="conflictOtherFields" style="display:${x.TIPO_GESTION_CONFLICTO==='Otra'?'':'none'}"><label>Descripción de la otra gestión</label><textarea name="CONFLICTO_OTRA_DESCRIPCION" placeholder="Describe brevemente el asunto que no corresponde a un proceso disciplinario.">${esc(x.CONFLICTO_OTRA_DESCRIPCION||'')}</textarea></div>
+  <div class="field full" id="conflictOtherFields" ${isOther?'':'hidden'} style="display:${isOther?'':'none'}"><label>Descripción de la otra gestión</label><textarea name="CONFLICTO_OTRA_DESCRIPCION" placeholder="Describe brevemente el asunto que no corresponde a un proceso disciplinario.">${esc(x.CONFLICTO_OTRA_DESCRIPCION||'')}</textarea></div>
  </div></div>
- <div class="form-section full" id="generalFollowFields" style="display:${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'none':''}"><div class="form-section-title">Gestión y seguimiento</div>${fieldTextarea('DETALLE DE LA SOLICITUD','Detalle de la solicitud',x['DETALLE DE LA SOLICITUD'])}${fieldTextarea('DESARROLLO DEL CASO','Desarrollo del caso',x['DESARROLLO DEL CASO'])}
+ <div class="form-section full" id="generalFollowFields" ${isDisciplinary?'hidden':''} style="display:${isDisciplinary?'none':''}"><div class="form-section-title">Gestión y seguimiento</div>${fieldTextarea('DETALLE DE LA SOLICITUD','Detalle de la solicitud',x['DETALLE DE LA SOLICITUD'])}${fieldTextarea('DESARROLLO DEL CASO','Desarrollo del caso',x['DESARROLLO DEL CASO'])}
  <div class="follow-editor-card">
    <div class="follow-current"><div class="follow-current-head"><span>Último seguimiento</span><small>${last?`${esc(last.editor||'')} · ${formatDate(last.fecha)}`:'Sin seguimiento registrado'}</small></div><div class="follow-current-text">${lastText?esc(lastText):'Aún no hay un seguimiento registrado.'}</div></div>
    <div class="follow-new">
@@ -530,7 +536,7 @@ function caseForm(x){
  <div class="fourcol derived-case-fields"><div class="field"><label>Fecha de cierre</label><input type="date" name="FECHA DE CIERRE" value="${esc(parseDateValue(x['FECHA DE CIERRE']))}" onchange="updateCaseDerivedFields(this.form)" oninput="updateCaseDerivedFields(this.form)"></div><div class="field readonly-field"><label>Mes cierre <small>automático</small></label><input type="text" name="MES CIERRE" value="${esc(x['MES CIERRE']||'')}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Días acumulados <small>automático</small></label><input type="number" name="DIAS ACUMULADOS DEL PROCESO" value="${esc(x['DIAS ACUMULADOS DEL PROCESO']||0)}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Estado <small>automático</small></label><input type="text" name="ESTADO" value="${esc(statusText(x.ESTADO))}" readonly tabindex="-1"></div></div>
  <div class="fourcol">${fieldInput('VISIBLE_DASH','Visible dashboard',statusText(x.VISIBLE_DASH),'text')}${fieldInput('MATERNIDAD_DASH','Maternidad dashboard',statusText(x.MATERNIDAD_DASH),'text')}</div>
  </div></div>
- <div class="form-section full" id="disciplineFollowFields" ${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&norm(x.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO'?'':'hidden'} style="display:${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&norm(x.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO'?'':'none'}"><div class="form-section-title">Control y seguimiento del proceso disciplinario</div>
+ <div class="form-section full" id="disciplineFollowFields" ${isDisciplinary?'':'hidden'} style="display:${isDisciplinary?'':'none'}"><div class="form-section-title">Control y seguimiento del proceso disciplinario</div>
  <div class="follow-editor-card">
    <div class="follow-current"><div class="follow-current-head"><span>Último seguimiento</span><small>${last?`${esc(last.editor||'')} · ${formatDate(last.fecha)}`:'Sin seguimiento registrado'}</small></div><div class="follow-current-text">${lastText?esc(lastText):'Aún no hay un seguimiento registrado.'}</div></div>
    <div class="follow-new">
