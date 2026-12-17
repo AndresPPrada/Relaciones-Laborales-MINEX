@@ -1,13 +1,18 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.46 — 17/12/2026
+## Versión actual: V27.47 — 17/12/2026
 
-## V27.46 — Formulario disciplinario simplificado
+## V27.47 — Indicadores visuales disciplinarios
+- Se reorganiza el panel con tarjetas KPI y gráficas de barras para decisiones, áreas y tipos de falta.
+- Se incorpora comparativo anual visual de procesos iniciados y decisiones emitidas.
+- Los gráficos responden al filtro de año y muestran cifras junto a cada barra.
+
+## V27.47 — Formulario disciplinario simplificado
 - Para «Proceso disciplinario», se reemplaza el bloque genérico de gestión por un control específico del proceso.
 - Se conservan fecha de seguimiento, fecha de cierre, estado, mes de cierre, días acumulados e historial de seguimientos.
 - Se retiran de la vista disciplinaria los campos genéricos redundantes (detalle de solicitud, desarrollo del caso, observaciones y próximo paso); los datos históricos existentes no se eliminan.
 
-## V27.46 — Indicadores disciplinarios ampliados
+## V27.47 — Indicadores disciplinarios ampliados
 - Se agregan las decisiones «Suspensión hasta por 2 meses» y «Cierre de caso sin sanción».
 - Se incorpora el campo «Tipo de falta» en la ficha del proceso disciplinario.
 - El tablero muestra indicadores por área, decisión y tipo de falta para el año seleccionado, además de un comparativo anual de procesos iniciados y decisiones emitidas.
