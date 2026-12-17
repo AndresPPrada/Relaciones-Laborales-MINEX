@@ -427,3 +427,14 @@ html body #caseModal .modal-actions{
 @media(max-width:760px){
  html body #caseModal .form-section{padding:13px!important}
 }
+
+/* V27.60 — margen de 100 px por lado en escritorio */
+@media(min-width:761px){
+ html body #caseModal.modal-back>.modal.xwide{
+  top:40px!important;
+  right:100px!important;
+  bottom:40px!important;
+  left:100px!important;
+  padding:20px!important;
+ }
+}
