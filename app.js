@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.50';
+const APP_VERSION='27.51';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -530,7 +530,7 @@ function caseForm(x){
  <div class="fourcol derived-case-fields"><div class="field"><label>Fecha de cierre</label><input type="date" name="FECHA DE CIERRE" value="${esc(parseDateValue(x['FECHA DE CIERRE']))}" onchange="updateCaseDerivedFields(this.form)" oninput="updateCaseDerivedFields(this.form)"></div><div class="field readonly-field"><label>Mes cierre <small>automático</small></label><input type="text" name="MES CIERRE" value="${esc(x['MES CIERRE']||'')}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Días acumulados <small>automático</small></label><input type="number" name="DIAS ACUMULADOS DEL PROCESO" value="${esc(x['DIAS ACUMULADOS DEL PROCESO']||0)}" readonly tabindex="-1"></div><div class="field readonly-field"><label>Estado <small>automático</small></label><input type="text" name="ESTADO" value="${esc(statusText(x.ESTADO))}" readonly tabindex="-1"></div></div>
  <div class="fourcol">${fieldInput('VISIBLE_DASH','Visible dashboard',statusText(x.VISIBLE_DASH),'text')}${fieldInput('MATERNIDAD_DASH','Maternidad dashboard',statusText(x.MATERNIDAD_DASH),'text')}</div>
  </div></div>
- <div class="form-section full" id="disciplineFollowFields" style="display:${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'':'none'}"><div class="form-section-title">Control y seguimiento del proceso disciplinario</div>
+ <div class="form-section full" id="disciplineFollowFields" ${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&norm(x.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO'?'':'hidden'} style="display:${norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&norm(x.TIPO_GESTION_CONFLICTO)==='PROCESO DISCIPLINARIO'?'':'none'}"><div class="form-section-title">Control y seguimiento del proceso disciplinario</div>
  <div class="follow-editor-card">
    <div class="follow-current"><div class="follow-current-head"><span>Último seguimiento</span><small>${last?`${esc(last.editor||'')} · ${formatDate(last.fecha)}`:'Sin seguimiento registrado'}</small></div><div class="follow-current-text">${lastText?esc(lastText):'Aún no hay un seguimiento registrado.'}</div></div>
    <div class="follow-new">
@@ -553,7 +553,7 @@ function updateCaseDerivedFields(form){if(!form)return;const close=form.querySel
 function bindCaseForm(existingId, reviewId=null){
  const form=document.getElementById('caseForm');
  const requirement=form.querySelector('[name="REQUERIMIENTO"]');
- const toggleConflictFields=()=>{const active=norm(requirement?.value)==='GESTION DE CONFLICTOS Y DISCIPLINA',section=document.getElementById('conflictDisciplineFields'),type=form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.value||'',disciplinary=active&&type==='Proceso disciplinario',otherType=active&&type==='Otra',detail=document.getElementById('disciplinaryDetailFields'),other=document.getElementById('conflictOtherFields'),generalFollow=document.getElementById('generalFollowFields'),disciplineFollow=document.getElementById('disciplineFollowFields');const show=(el,visible)=>{if(!el)return;el.style.display=visible?'':'none';el.querySelectorAll('input,select,textarea,button').forEach(control=>{control.disabled=!visible})};show(section,active);show(detail,disciplinary);show(other,otherType);show(generalFollow,!disciplinary);show(disciplineFollow,disciplinary)};
+ const toggleConflictFields=()=>{const active=norm(requirement?.value)==='GESTION DE CONFLICTOS Y DISCIPLINA',section=form.querySelector('#conflictDisciplineFields'),type=norm(form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.value||''),disciplinary=active&&type==='PROCESO DISCIPLINARIO',otherType=active&&type==='OTRA',detail=form.querySelector('#disciplinaryDetailFields'),other=form.querySelector('#conflictOtherFields'),generalFollow=form.querySelector('#generalFollowFields'),disciplineFollow=form.querySelector('#disciplineFollowFields');const show=(el,visible)=>{if(!el)return;el.hidden=!visible;el.style.setProperty('display',visible?'':'none','important');el.setAttribute('aria-hidden',visible?'false':'true');el.querySelectorAll('input,select,textarea,button').forEach(control=>{control.disabled=!visible})};show(section,active);show(detail,disciplinary);show(other,otherType);show(generalFollow,!disciplinary);show(disciplineFollow,disciplinary)};
  requirement?.addEventListener('change',toggleConflictFields);form.querySelector('[name="TIPO_GESTION_CONFLICTO"]')?.addEventListener('change',toggleConflictFields);toggleConflictFields();
  updateCaseDerivedFields(form);
  form.onsubmit=async e=>{
