@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.60';
+const APP_VERSION='27.61';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -1198,7 +1198,7 @@ function conflictDisciplinePage(){
  const started=processRows.filter(x=>String(parseDateValue(x.FECHA)).slice(0,4)===year),decided=processRows.filter(x=>x.DISCIPLINA_DECISION&&String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)===year),pending=processRows.filter(x=>!x.DISCIPLINA_DECISION);
  const years=[...new Set([String(new Date().getFullYear()),...allRows.flatMap(x=>[String(parseDateValue(x.FECHA)).slice(0,4),String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)]).filter(y=>/^\\d{4}$/.test(y))])].sort((a,b)=>b.localeCompare(a));
  const groupCount=(rows,key)=>{const map={};rows.forEach(x=>{const k=String(x[key]||'Sin registrar').trim()||'Sin registrar';map[k]=(map[k]||0)+1});return Object.entries(map).map(([label,count])=>({label,count})).sort((a,b)=>b.count-a.count)};
- const counts=DISCIPLINE_DECISIONS.map(decision=>({label:decision,count:decided.filter(x=>x.DISCIPLINA_DECISION===decision).length})),byArea=groupCount(decided,'ÁREA'),byFault=groupCount(decided,'DISCIPLINA_TIPO_FALTA');
+ const counts=DISCIPLINE_DECISIONS.map(decision=>({label:decision,count:decided.filter(x=>x.DISCIPLINA_DECISION===decision).length})),byArea=groupCount(started,'ÁREA'),byFault=groupCount(started,'DISCIPLINA_TIPO_FALTA');
  const annual=years.map(y=>({year:y,started:processRows.filter(x=>String(parseDateValue(x.FECHA)).slice(0,4)===y).length,decisions:processRows.filter(x=>x.DISCIPLINA_DECISION&&String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)===y).length}));
  const sum=arr=>arr.reduce((n,x)=>n+x.count,0);
  const renderBarChart=(items,emptyText='Sin información registrada para este periodo.')=>!items.length?'<div class="empty">'+emptyText+'</div>':`<div class="discipline-chart-bars">${items.map(x=>{const pct=Math.round(x.count/Math.max(1,...items.map(y=>y.count))*100);return `<div class="discipline-chart-row"><div class="discipline-chart-label" title="${esc(x.label)}">${esc(x.label)}</div><div class="discipline-chart-track"><span style="width:${pct}%"></span></div><strong>${fmt(x.count)}</strong></div>`}).join('')}</div>`;
@@ -1213,8 +1213,8 @@ function conflictDisciplinePage(){
  <div class="discipline-kpi"><span>Total de procesos</span><strong>${fmt(processRows.length)}</strong><small>Todos los años</small></div>
  </div>
  <div class="discipline-chart-grid"><section class="panel"><div class="panel-head"><div><h2>Decisiones adoptadas</h2><p>Distribución de decisiones emitidas en ${esc(year)} · ${fmt(sum(counts))} decisiones.</p></div></div>${renderBarChart(counts,'No hay decisiones registradas en este año.')}</section>
- <section class="panel"><div class="panel-head"><div><h2>Procesos por área</h2><p>Casos con decisión emitida, agrupados por área.</p></div></div>${renderBarChart(byArea)}</section>
- <section class="panel"><div class="panel-head"><div><h2>Procesos por tipo de falta</h2><p>Distribución de los tipos de falta registrados en decisiones emitidas.</p></div></div>${renderBarChart(byFault)}</section>
+ <section class="panel"><div class="panel-head"><div><h2>Procesos por área</h2><p>Procesos clasificados e iniciados durante ${esc(year)}, agrupados por área.</p></div></div>${renderBarChart(byArea)}</section>
+ <section class="panel"><div class="panel-head"><div><h2>Procesos por tipo de falta</h2><p>Procesos clasificados e iniciados durante ${esc(year)}, agrupados por tipo de falta.</p></div></div>${renderBarChart(byFault)}</section>
  <section class="panel discipline-annual-panel"><div class="panel-head"><div><h2>Evolución anual</h2><p>Comparación entre procesos iniciados y decisiones emitidas por año.</p></div></div>${renderAnnualChart()}</section></div>
  <section class="panel report-detail"><div class="panel-head"><div><h2>Procesos disciplinarios</h2><p>${fmt(started.length)} procesos iniciados en ${esc(year)}. Abre cualquier registro para consultar o completar su ficha.</p></div></div>${table(started)}</section>
  <section class="panel report-detail"><div class="panel-head"><div><h2>Casos pendientes de clasificación</h2><p>${fmt(unclassified.length)} casos aún no tienen definido si son proceso disciplinario u otra gestión.</p></div></div>${table(unclassified)}</section>
