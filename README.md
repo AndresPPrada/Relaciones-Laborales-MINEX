@@ -1,6 +1,16 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.32 — 15/10/2026
+## Versión actual: V27.43 — 17/12/2026
+
+## V27.43 — Gestión de conflictos y disciplina
+- Se incorpora una pestaña independiente que consulta los casos existentes cuyo requerimiento es «Gestión de conflictos y disciplina», sin duplicar registros.
+- El formulario de Casos permite clasificar estos registros como «Proceso disciplinario» u «Otra».
+- Los procesos disciplinarios incorporan motivo de citación, desarrollo, decisión, fundamento y fecha de decisión.
+- Las decisiones se organizan por gravedad: conversación de valor, llamado de atención escrito, suspensión hasta por 8 días, suspensión hasta por 1 mes y terminación del contrato.
+- La nueva pestaña presenta procesos iniciados, decisiones emitidas por año, casos en trámite y distribución de decisiones.
+- Los datos se guardan en el registro de caso existente y mantienen la sincronización actual con Supabase.
+
+## Versión anterior: V27.32 — 15/10/2026
 
 ## V27.32 — Alertas por periodos superpuestos
 - Se detectan periodos de incapacidad que coinciden para la misma persona y se muestran en un panel de alerta y en las filas afectadas.
