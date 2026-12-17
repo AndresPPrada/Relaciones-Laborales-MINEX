@@ -311,3 +311,30 @@ body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-
  margin:0;
 }
 #caseModal .modal.xwide *{box-sizing:border-box}
+
+/* V27.53 — Formulario de casos: distribución amplia, ordenada y adaptable */
+#caseModal.modal-back{padding:clamp(8px,2vw,24px);align-items:center}
+#caseModal .modal.xwide{width:min(1480px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 32px);padding:clamp(14px,1.8vw,26px);overflow:auto;overscroll-behavior:contain}
+#caseModal #caseForm{width:100%;min-width:0}
+#caseModal .case-form-layout{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);align-items:start}
+#caseModal .form-section{min-width:0;padding:clamp(12px,1.2vw,18px)}
+#caseModal .form-section.full{grid-column:1/-1}
+#caseModal .form-section-title{font-size:13px;margin-bottom:14px}
+#caseModal .form-section .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#caseModal .disciplinary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;align-items:start}
+#caseModal .disciplinary-grid>.field{min-width:0}
+#caseModal .disciplinary-grid .discipline-wide{grid-column:1/-1}
+#caseModal .disciplinary-grid textarea,#caseModal #generalFollowFields>.field textarea{min-height:130px;line-height:1.5}
+#caseModal .follow-editor-card{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;width:100%;align-items:stretch}
+#caseModal .follow-current,#caseModal .follow-new{min-width:0}
+#caseModal .follow-current-text{min-height:110px;overflow-wrap:anywhere}
+#caseModal .follow-new-grid{grid-template-columns:minmax(0,1fr);width:100%}
+#caseModal .follow-new textarea{min-height:115px}
+#caseModal .threecol,#caseModal .fourcol{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#caseModal .fourcol{grid-template-columns:repeat(4,minmax(0,1fr))}
+#caseModal .field{min-width:0}
+#caseModal .field input,#caseModal .field select,#caseModal .field textarea{box-sizing:border-box;max-width:100%;font-size:13px}
+#caseModal [hidden]{display:none!important}
+#caseModal .modal-actions{position:sticky;bottom:-1px;z-index:3;background:rgba(255,255,255,.97);margin:18px -2px -2px;padding:14px 2px 2px;border-top:1px solid #e8edf3}
+@media(max-width:900px){#caseModal .follow-editor-card{grid-template-columns:1fr}#caseModal .threecol,#caseModal .fourcol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#caseModal.modal-back{padding:6px;align-items:flex-start}#caseModal .modal.xwide{width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px);padding:12px;border-radius:13px}#caseModal .case-form-layout,#caseModal .form-section .formgrid,#caseModal .disciplinary-grid{grid-template-columns:minmax(0,1fr)}#caseModal .form-section.full,#caseModal .disciplinary-grid .discipline-wide{grid-column:1}#caseModal .threecol,#caseModal .fourcol{grid-template-columns:minmax(0,1fr)}#caseModal .modal-head{align-items:flex-start}#caseModal .modal-head h2{font-size:17px}#caseModal .modal-actions{position:sticky;bottom:-12px;margin:14px -12px -12px;padding:12px;background:#fff}}
