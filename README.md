@@ -368,3 +368,8 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - Filtros combinables por periodo, área, tipo de falta y decisión.
 - Actualizan indicadores, gráficas, antigüedad, control de plazos y detalle de procesos.
 - Acción para limpiar filtros. Cambiar el periodo reinicia área y tipo de falta para evitar selecciones incompatibles. No se modifican registros.
+
+
+## V27.71 — Corrección de filtros dinámicos
+- Se corrige la interpolación de las opciones de periodo, área, tipo de falta y decisión para mostrar los valores reales y no las expresiones de plantilla.
+- Se renueva la versión de caché para forzar la carga de la interfaz corregida.
