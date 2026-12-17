@@ -1,18 +1,18 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.60 — 17/12/2026
+## Versión actual: V27.61 — 17/12/2026
 
-## V27.60 — Indicadores visuales disciplinarios
+## V27.61 — Indicadores visuales disciplinarios
 - Se reorganiza el panel con tarjetas KPI y gráficas de barras para decisiones, áreas y tipos de falta.
 - Se incorpora comparativo anual visual de procesos iniciados y decisiones emitidas.
 - Los gráficos responden al filtro de año y muestran cifras junto a cada barra.
 
-## V27.60 — Formulario disciplinario simplificado
+## V27.61 — Formulario disciplinario simplificado
 - Para «Proceso disciplinario», se reemplaza el bloque genérico de gestión por un control específico del proceso.
 - Se conservan fecha de seguimiento, fecha de cierre, estado, mes de cierre, días acumulados e historial de seguimientos.
 - Se retiran de la vista disciplinaria los campos genéricos redundantes (detalle de solicitud, desarrollo del caso, observaciones y próximo paso); los datos históricos existentes no se eliminan.
 
-## V27.60 — Indicadores disciplinarios ampliados
+## V27.61 — Indicadores disciplinarios ampliados
 - Se agregan las decisiones «Suspensión hasta por 2 meses» y «Cierre de caso sin sanción».
 - Se incorpora el campo «Tipo de falta» en la ficha del proceso disciplinario.
 - El tablero muestra indicadores por área, decisión y tipo de falta para el año seleccionado, además de un comparativo anual de procesos iniciados y decisiones emitidas.
@@ -229,83 +229,90 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - No se modifica la lógica de revisión de duplicados ni la exportación XLSX.
 
 
-## V27.60 — Corrección de distribución del formulario disciplinario
+## V27.61 — Corrección de distribución del formulario disciplinario
 - El bloque de datos disciplinarios ahora ocupa las dos columnas disponibles del formulario.
 - Motivo de citación y desarrollo se mantienen en columnas equilibradas; tipo de falta y fundamento ocupan el ancho completo.
 - El panel de seguimiento aprovecha el ancho disponible y adapta su distribución a pantallas pequeñas.
 
 
-## V27.60 — Trazabilidad de seguimientos disciplinarios
+## V27.61 — Trazabilidad de seguimientos disciplinarios
 - Al registrar un nuevo seguimiento en un proceso disciplinario, el anterior último seguimiento se incorpora a `DISCIPLINA_DESARROLLO` con fecha y responsable.
 - El nuevo comentario pasa a ser el último seguimiento y se conserva el historial completo.
 - En procesos disciplinarios no se envía el seguimiento anterior al campo genérico `DESARROLLO DEL CASO`.
 
 
-## V27.60 — Aislamiento de secciones disciplinarias
+## V27.61 — Aislamiento de secciones disciplinarias
 - Las secciones de conflictos y disciplina se muestran y habilitan solo cuando el requerimiento corresponde a Gestión de conflictos y disciplina.
 - El bloque de control disciplinario solo se muestra y habilita al seleccionar Proceso disciplinario.
 - En requerimientos distintos, los campos disciplinarios no se envían ni se sobrescriben al guardar; se preservan los datos históricos existentes.
 - Se evita que controles ocultos con nombres repetidos interfieran con fechas de seguimiento y cierre.
 
 
-## V27.60 — Corrección de visibilidad disciplinaria
+## V27.61 — Corrección de visibilidad disciplinaria
 - Se refuerza el ocultamiento del bloque de control y seguimiento disciplinario con atributo `hidden`, estado accesible y regla CSS `!important`.
 - La condición se evalúa normalizando requerimiento y tipo de gestión; solo aparece en Gestión de conflictos y disciplina + Proceso disciplinario.
 - Los controles ocultos permanecen deshabilitados y no participan en el guardado.
 
 
-## V27.60 — Corrección de botones del modal de casos
+## V27.61 — Corrección de botones del modal de casos
 - Los botones Cancelar y Guardar cambios permanecen dentro del ancho del formulario.
 - Se corrige el modelo de caja del modal y se neutralizan posicionamientos/transformaciones flotantes que pudieran desplazar las acciones fuera del recuadro.
 
 
-## V27.60 — Reorganización segura del formulario de casos
+## V27.61 — Reorganización segura del formulario de casos
 - Modal amplio y adaptable al espacio disponible; campos en columnas equilibradas y una columna en pantallas pequeñas.
 - Secciones condicionales con visibilidad consistente desde apertura y al cambiar requerimiento/tipo.
 - Procesos disciplinarios históricos muestran en sus campos específicos, como respaldo de lectura, el detalle de solicitud y desarrollo general cuando los campos disciplinares están vacíos. Los valores originales permanecen intactos.
 - Se conservan historial, último seguimiento, fechas de cierre, estado y cálculos derivados. No se ejecutó migración masiva ni modificación directa de registros.
 
 
-## V27.60 — Corrección estructural del modal de casos
+## V27.61 — Corrección estructural del modal de casos
 - Se fija el ancho del modal al 96% del viewport (máximo 1600px) mediante estilos en el propio contenedor y reglas específicas de alta prioridad.
 - Las acciones Cancelar/Guardar quedan en flujo normal dentro del formulario, no flotantes ni posicionadas fuera del panel.
 - Se conserva el formulario, sus datos y la lógica condicional; este cambio es exclusivamente de presentación.
 
 
-## V27.60 — Modal de casos anclado al viewport
+## V27.61 — Modal de casos anclado al viewport
 - Se elimina la dependencia del cálculo flex y de los límites heredados del modal genérico.
 - El panel de edición se ancla directamente a los cuatro bordes del viewport con margen uniforme de 12 px (6 px en pantallas estrechas), ancho y alto automáticos.
 - El formulario interior usa el ancho completo disponible y conserva las secciones a dos columnas en escritorio y una en móvil.
 - Las acciones permanecen en flujo normal al final del formulario. Cambio de presentación; no modifica ni elimina datos.
 
 
-## V27.60 — Corrección de estructura HTML del formulario
+## V27.61 — Corrección de estructura HTML del formulario
 - Se corrigió un cierre de contenedor prematuro: la sección de seguimiento disciplinario quedaba fuera del contenedor principal del formulario.
 - El seguimiento disciplinario vuelve a quedar dentro del mismo panel que el resto de secciones, antes de las acciones Guardar/Cancelar.
 - Esta corrección estructural evita que el navegador reubique las acciones y separe el panel visualmente.
 - No modifica ni elimina datos, campos o registros.
 
 
-## V27.60 — Ajuste fino del tamaño del modal
+## V27.61 — Ajuste fino del tamaño del modal
 - Se reduce ligeramente el panel en escritorio dejando 28 px de margen por cada lado y ajustando el relleno interior a 20 px.
 - Se mantiene el diseño adaptable y el tamaño compacto para móviles.
 - No se modifican campos ni datos.
 
 
-## V27.60 — Margen perimetral del formulario
+## V27.61 — Margen perimetral del formulario
 - Se establece un margen uniforme de 40 px por cada lado en escritorio, acorde con la referencia visual compartida.
 - En pantallas estrechas se conservan márgenes compactos de 8 px.
 - No se modifican campos ni datos.
 
 
-## V27.60 — Contraste visual del formulario
+## V27.61 — Contraste visual del formulario
 - Fondo general gris azulado muy claro para separar el panel del contenido.
 - Secciones blancas con borde suave, esquinas redondeadas y sombra discreta.
 - Campos con fondo gris tenue y foco visible al editar.
 - Tarjetas de seguimiento diferenciadas sin cambiar la estructura ni los datos.
 
 
-## V27.60 — Margen lateral de escritorio
+## V27.61 — Margen lateral de escritorio
 - Se establece margen izquierdo y derecho de 100 px en escritorio.
 - Se conserva margen vertical de 40 px y el ajuste compacto para pantallas estrechas.
 - No se modifican datos ni campos.
+
+
+## V27.61 — Criterios de indicadores disciplinarios
+- Procesos por área: cuenta procesos disciplinarios iniciados en el año seleccionado, independientemente de que ya tengan decisión.
+- Procesos por tipo de falta: usa el mismo universo de procesos iniciados en el año seleccionado; los registros sin dato se muestran como «Sin registrar».
+- Decisiones adoptadas: cuenta únicamente decisiones con fecha de decisión dentro del año seleccionado.
+- Evaluación anual: mantiene series independientes por año de fecha de inicio y año de fecha de decisión.
