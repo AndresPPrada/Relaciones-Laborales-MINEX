@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.67';
+const APP_VERSION='27.68';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -1204,6 +1204,69 @@ function registerOfflineSupport(){
 const DISCIPLINE_DECISIONS=['Conversación de valor','Llamado de atención escrito','Suspensión hasta por 8 días','Suspensión hasta por 1 mes','Suspensión hasta por 2 meses','Terminación del contrato de trabajo','Cierre de caso sin sanción'];
 function conflictCases(){return state.cases.filter(x=>norm(x.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA')}
 function disciplineDeadlinePanel(rows){const overdue=rows.filter(x=>x.info.status==='VENCIDO').length,soon=rows.filter(x=>['VENCE HOY','POR VENCER'].includes(x.info.status)).length,safe=rows.length-overdue-soon;const rowsHtml=rows.map(({row,info})=>'<tr><td>'+esc(row.ITEM||row._id)+'</td><td>'+esc(row['EMPLEADO / EMPRESA']||'—')+'</td><td>'+formatDate(info.start)+'</td><td>'+formatDate(info.due)+'</td><td>'+fmt(info.elapsed)+' / 30</td><td><span class="deadline-pill '+(info.status==='VENCIDO'?'overdue':info.status==='EN PLAZO'?'safe':'warning')+'">'+info.status+'</span>'+(info.remaining>0?'<small> · '+fmt(info.remaining)+' hábiles restantes</small>':'')+'</td><td><button class="icon-btn" title="Abrir proceso" onclick="editCase('+row._id+')">✎</button></td></tr>').join('');return '<section class="panel discipline-deadline-panel"><div class="panel-head"><div><h2>Control de plazo disciplinario · 30 días hábiles</h2><p>Desde la fecha de consignación; si no está registrada, se toma la fecha del caso. Se excluyen sábados, domingos y festivos de Colombia.</p></div></div><div class="discipline-deadline-summary"><span class="deadline-pill overdue">Vencidos: '+fmt(overdue)+'</span><span class="deadline-pill warning">Por vencer / hoy: '+fmt(soon)+'</span><span class="deadline-pill safe">En plazo: '+fmt(safe)+'</span></div>'+(rows.length?'<div class="table-wrap"><table class="table wide-table"><thead><tr><th>ID</th><th>Empleado</th><th>Consignación / registro</th><th>Fecha límite</th><th>Días hábiles</th><th>Estado</th><th></th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>':'<div class="empty">No hay procesos disciplinarios activos para controlar.</div>')+'</section>'}
+async function exportDisciplineReport(){
+ const year=String(state.conflictYear||new Date().getFullYear());
+ const allRows=conflictCases(),processRows=allRows.filter(x=>x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario');
+ const started=processRows.filter(x=>String(parseDateValue(x.FECHA)).slice(0,4)===year);
+ const decided=processRows.filter(x=>x.DISCIPLINA_DECISION&&String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)===year);
+ const pending=processRows.filter(x=>!x.DISCIPLINA_DECISION);
+ const resolvedInCohort=started.filter(x=>x.DISCIPLINA_DECISION);
+ const resolvedWithDates=resolvedInCohort.map(x=>({row:x,start:parseDateValue(x.DISCIPLINA_FECHA_CONSIGNACION)||parseDateValue(x.FECHA),end:parseDateValue(x.DISCIPLINA_FECHA_DECISION)})).filter(x=>x.start&&x.end&&x.end>=x.start);
+ const calendarDays=resolvedWithDates.map(x=>Math.round((new Date(x.end+'T12:00:00Z')-new Date(x.start+'T12:00:00Z'))/86400000));
+ const businessDays=resolvedWithDates.map(x=>businessDaysAfter(x.start,x.end));
+ const avg=arr=>arr.length?Math.round(arr.reduce((s,n)=>s+n,0)/arr.length):0;
+ const rate=started.length?Math.round(resolvedInCohort.length/started.length*100):0;
+ const group=(rows,key)=>{const map=new Map();rows.forEach(x=>{const label=String(x[key]||'Sin registrar').trim()||'Sin registrar';map.set(label,(map.get(label)||0)+1)});return [...map].sort((a,b)=>b[1]-a[1]).map(([categoria,procesos])=>({CATEGORIA:categoria,PROCESOS:procesos}))};
+ const decisions=DISCIPLINE_DECISIONS.map(decision=>({DECISION:decision,CANTIDAD:decided.filter(x=>x.DISCIPLINA_DECISION===decision).length}));
+ const active=processRows.map(row=>({row,info:disciplineDeadlineInfo(row)})).filter(x=>x.info&&x.info.active).sort((a,b)=>a.info.remaining-b.info.remaining);
+ const ages=[{RANGO:'0–15 días hábiles',PROCESOS:0},{RANGO:'16–30 días hábiles',PROCESOS:0},{RANGO:'31–60 días hábiles',PROCESOS:0},{RANGO:'Más de 60 días hábiles',PROCESOS:0}];
+ active.forEach(x=>{const d=x.info.elapsed;ages[d<=15?0:d<=30?1:d<=60?2:3].PROCESOS++});
+ const years=[...new Set(processRows.flatMap(x=>[String(parseDateValue(x.FECHA)).slice(0,4),String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)]).filter(y=>/^\\d{4}$/.test(y)))].sort();
+ const annual=years.map(y=>({AÑO:y,PROCESOS_INICIADOS:processRows.filter(x=>String(parseDateValue(x.FECHA)).slice(0,4)===y).length,DECISIONES_EMITIDAS:processRows.filter(x=>x.DISCIPLINA_DECISION&&String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)===y).length}));
+ const summary=[
+  {INDICADOR:'Año de análisis',RESULTADO:year},
+  {INDICADOR:'Procesos disciplinarios iniciados',RESULTADO:started.length},
+  {INDICADOR:'Decisiones emitidas durante el año',RESULTADO:decided.length},
+  {INDICADOR:'Procesos iniciados en el año con decisión',RESULTADO:resolvedInCohort.length},
+  {INDICADOR:'Procesos pendientes (todos los años)',RESULTADO:pending.length},
+  {INDICADOR:'Porcentaje de procesos con decisión de la cohorte',RESULTADO:rate+'%'},
+  {INDICADOR:'Promedio de resolución · días calendario (DC)',RESULTADO:avg(calendarDays)},
+  {INDICADOR:'Promedio de resolución · días hábiles (DH)',RESULTADO:avg(businessDays)},
+  {INDICADOR:'Procesos con fechas válidas para promedio',RESULTADO:resolvedWithDates.length},
+  {INDICADOR:'Procesos activos con control de plazo',RESULTADO:active.length},
+  {INDICADOR:'Procesos vencidos (>30 días hábiles)',RESULTADO:active.filter(x=>x.info.status==='VENCIDO').length},
+  {INDICADOR:'Procesos por vencer / vencen hoy',RESULTADO:active.filter(x=>['VENCE HOY','POR VENCER'].includes(x.info.status)).length},
+  {INDICADOR:'Procesos activos en plazo',RESULTADO:active.filter(x=>x.info.status==='EN PLAZO').length}
+ ];
+ const details=started.slice().sort((a,b)=>String(a.FECHA||'').localeCompare(String(b.FECHA||''))).map(x=>({
+  ID:x.ITEM||x._id,FECHA_INICIO:parseDateValue(x.FECHA),FECHA_CONSIGNACION:parseDateValue(x.DISCIPLINA_FECHA_CONSIGNACION),
+  EMPLEADO_EMPRESA:x['EMPLEADO / EMPRESA']||'',EMPRESA:x.EMP||'',AREA:x['ÁREA']||'',CENTRO_TRABAJO:x['CENTRO DE TRABAJO']||'',
+  TIPO_FALTA:x.DISCIPLINA_TIPO_FALTA||'',MOTIVO_CITACION:x.DISCIPLINA_MOTIVO_CITACION||'',
+  DECISION:x.DISCIPLINA_DECISION||'Pendiente',FECHA_DECISION:parseDateValue(x.DISCIPLINA_FECHA_DECISION),
+  FUNDAMENTO_DECISION:x.DISCIPLINA_FUNDAMENTO_DECISION||'',DESARROLLO:x.DISCIPLINA_DESARROLLO||'',
+  ESTADO:statusText(x.ESTADO),FECHA_CIERRE:parseDateValue(x['FECHA DE CIERRE']),RESPONSABLE:x.RESPONSABLE||''
+ }));
+ const deadlineDetails=active.map(({row,info})=>({
+  ID:row.ITEM||row._id,EMPLEADO_EMPRESA:row['EMPLEADO / EMPRESA']||'',AREA:row['ÁREA']||'',
+  FECHA_INICIO:info.start,FECHA_LIMITE:info.due,DIAS_HABILES_TRANSCURRIDOS:info.elapsed,
+  DIAS_HABILES_RESTANTES:info.remaining,ESTADO_PLAZO:info.status,DECISION:row.DISCIPLINA_DECISION||'Pendiente'
+ }));
+ try{
+  await ensureXLSX();
+  const wb=XLSX.utils.book_new();
+  const addSheet=(name,rows)=>{const ws=XLSX.utils.json_to_sheet(rows);const cols=Object.keys(rows[0]||{});ws['!cols']=cols.map(k=>({wch:Math.min(42,Math.max(14,k.length+3,...rows.slice(0,100).map(r=>String(r[k]??'').length+2)))}));ws['!autofilter']={ref:ws['!ref']||'A1'};ws['!freeze']={xSplit:0,ySplit:1};XLSX.utils.book_append_sheet(wb,ws,name)};
+  addSheet('RESUMEN EJECUTIVO',summary);
+  addSheet('PROCESOS POR AREA',group(started,'ÁREA'));
+  addSheet('TIPO DE FALTA',group(started,'DISCIPLINA_TIPO_FALTA'));
+  addSheet('DECISIONES',decisions);
+  addSheet('EVOLUCION ANUAL',annual);
+  addSheet('ANTIGUEDAD PENDIENTES',ages);
+  addSheet('CONTROL DE PLAZOS',deadlineDetails);
+  addSheet('DETALLE PROCESOS',details);
+  XLSX.writeFile(wb,'INFORME_DISCIPLINARIO_'+year+'_'+todayISO().replace(/-/g,'')+'.xlsx');
+  toast('Informe disciplinario descargado · '+fmt(details.length)+' procesos en el detalle');
+ }catch(error){console.error('No se pudo generar el informe disciplinario:',error);toast('No se pudo generar el informe: '+error.message)}
+}
 function conflictDisciplinePage(){
  const allRows=conflictCases(),year=String(state.conflictYear||new Date().getFullYear()),processRows=allRows.filter(x=>x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'),otherRows=allRows.filter(x=>x.TIPO_GESTION_CONFLICTO==='Otra'),unclassified=allRows.filter(x=>!['Proceso disciplinario','Otra'].includes(x.TIPO_GESTION_CONFLICTO));
  const started=processRows.filter(x=>String(parseDateValue(x.FECHA)).slice(0,4)===year),decided=processRows.filter(x=>x.DISCIPLINA_DECISION&&String(parseDateValue(x.DISCIPLINA_FECHA_DECISION)).slice(0,4)===year),pending=processRows.filter(x=>!x.DISCIPLINA_DECISION);const deadlineRows=processRows.map(row=>({row,info:disciplineDeadlineInfo(row)})).filter(x=>x.info&&x.info.active).sort((a,b)=>a.info.remaining-b.info.remaining);const ageBuckets=[{label:'0–15 días hábiles',count:0},{label:'16–30 días hábiles',count:0},{label:'31–60 días hábiles',count:0},{label:'Más de 60 días hábiles',count:0}];deadlineRows.forEach(x=>{const d=x.info.elapsed;if(d<=15)ageBuckets[0].count++;else if(d<=30)ageBuckets[1].count++;else if(d<=60)ageBuckets[2].count++;else ageBuckets[3].count++});const resolvedInCohort=started.filter(x=>x.DISCIPLINA_DECISION);const resolvedWithDates=resolvedInCohort.map(x=>({start:parseDateValue(x.DISCIPLINA_FECHA_CONSIGNACION)||parseDateValue(x.FECHA),end:parseDateValue(x.DISCIPLINA_FECHA_DECISION)})).filter(x=>x.start&&x.end&&x.end>=x.start);const resolutionCalendarDurations=resolvedWithDates.map(x=>Math.round((new Date(x.end+'T12:00:00Z')-new Date(x.start+'T12:00:00Z'))/86400000));const resolutionDurations=resolvedWithDates.map(x=>businessDaysAfter(x.start,x.end));const averageResolutionCalendar=resolutionCalendarDurations.length?Math.round(resolutionCalendarDurations.reduce((a,b)=>a+b,0)/resolutionCalendarDurations.length):0;const averageResolution=resolutionDurations.length?Math.round(resolutionDurations.reduce((a,b)=>a+b,0)/resolutionDurations.length):0;const resolutionRate=started.length?Math.round(resolvedInCohort.length/started.length*100):0;
@@ -1224,7 +1287,7 @@ function conflictDisciplinePage(){
  const renderBarChart=(items,emptyText='Sin información registrada para este periodo.')=>!items.length?'<div class="empty">'+emptyText+'</div>':`<div class="discipline-chart-bars">${items.map(x=>{const pct=Math.round(x.count/Math.max(1,...items.map(y=>y.count))*100);return `<div class="discipline-chart-row"><div class="discipline-chart-label" title="${esc(x.label)}">${esc(x.label)}</div><div class="discipline-chart-track"><span style="width:${pct}%"></span></div><strong>${fmt(x.count)}</strong></div>`}).join('')}</div>`;
  const renderAnnualChart=()=>annual.some(x=>x.started||x.decisions)?`<div class="discipline-annual-chart">${annual.map(x=>{const max=Math.max(1,...annual.flatMap(y=>[y.started,y.decisions]));return `<div class="discipline-annual-row"><strong>${esc(x.year)}</strong><div class="discipline-annual-bars"><div class="discipline-annual-line"><span>Iniciados</span><i><b class="started" style="width:${x.started/max*100}%"></b></i><em>${fmt(x.started)}</em></div><div class="discipline-annual-line"><span>Decisiones</span><i><b class="decisions" style="width:${x.decisions/max*100}%"></b></i><em>${fmt(x.decisions)}</em></div></div></div>`}).join('')}</div><div class="discipline-chart-legend"><span><i class="started"></i> Procesos iniciados</span><span><i class="decisions"></i> Decisiones emitidas</span></div>`:'<div class="empty">No hay actividad anual registrada.</div>';
  const table=rows=>!rows.length?'<div class="empty">No hay registros para mostrar.</div>':`<div class="table-wrap"><table class="table wide-table"><thead><tr><th>ID</th><th>Fecha</th><th>Empleado / Empresa</th><th>Tipo</th><th>Decisión</th><th>Fecha decisión</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.slice().sort((a,b)=>String(b.FECHA).localeCompare(String(a.FECHA))).map(x=>`<tr><td><strong>${esc(x.ITEM||x._id)}</strong></td><td>${formatDate(x.FECHA)}</td><td>${esc(x['EMPLEADO / EMPRESA']||'—')}</td><td>${esc(x.TIPO_GESTION_CONFLICTO||'Sin clasificar')}</td><td>${esc(x.DISCIPLINA_DECISION||'Pendiente')}</td><td>${formatDate(x.DISCIPLINA_FECHA_DECISION)||'—'}</td><td>${badge(x.ESTADO)}</td><td><button class="icon-btn" title="Ver / editar caso" onclick="editCase(${x._id})">✎</button></td></tr>`).join('')}</tbody></table></div>`;
- layout(header('Gestión de conflictos y disciplina','Panel de control: procesos disciplinarios, decisiones y resultados',`<button class="btn" onclick="go('cases')">Ver todos los casos</button><button class="btn primary" onclick="openCase()">＋ Nuevo caso</button>`)+
+ layout(header('Gestión de conflictos y disciplina','Panel de control: procesos disciplinarios, decisiones y resultados',`<button class="btn" onclick="go('cases')">Ver todos los casos</button><button class="btn" onclick="exportDisciplineReport()">⇩ Exportar informe Excel</button><button class="btn primary" onclick="openCase()">＋ Nuevo caso</button>`)+
  `<section class="filter-card discipline-filter"><div class="filter-card-head"><div class="filter-title"><span class="filter-icon">◷</span><div><strong>Periodo de análisis</strong><small>Selecciona el año para actualizar las cifras y gráficas del panel.</small></div></div><div class="discipline-year-select"><label for="disciplineYear">Año</label><select id="disciplineYear" onchange="state.conflictYear=this.value;conflictDisciplinePage()">${years.map(y=>`<option value="${y}" ${y===year?'selected':''}>${y}</option>`).join('')}</select></div></div></section>
  <div class="discipline-kpis"><div class="discipline-kpi"><span>Procesos fuera del plazo</span><strong>${fmt(deadlineRows.filter(x=>x.info.status==='VENCIDO').length)}</strong><small>Activos con más de 30 días hábiles</small></div><div class="discipline-kpi"><span>Por vencer / vence hoy</span><strong>${fmt(deadlineRows.filter(x=>['VENCE HOY','POR VENCER'].includes(x.info.status)).length)}</strong><small>Hasta 5 días hábiles restantes</small></div><div class="discipline-kpi"><span>Promedio de resolución</span><strong>${resolutionDurations.length?fmt(averageResolutionCalendar)+' DC / '+fmt(averageResolution)+' DH':'—'}</strong><small>Procesos con decisión y fechas válidas · cohorte ${esc(year)}</small></div><div class="discipline-kpi"><span>Procesos con decisión</span><strong>${fmt(resolutionRate)}%</strong><small>${fmt(resolvedInCohort.length)} de ${fmt(started.length)} iniciados en ${esc(year)}</small></div></div>${disciplineDeadlinePanel(deadlineRows)}<section class="panel"><div class="panel-head"><div><h2>Antigüedad de procesos pendientes</h2><p>Días hábiles desde la consignación o fecha de registro.</p></div></div>${renderBarChart(ageBuckets)}</section><div class="discipline-kpis">
  <div class="discipline-kpi"><span>Procesos iniciados</span><strong>${fmt(started.length)}</strong><small>Durante ${esc(year)}</small></div>
