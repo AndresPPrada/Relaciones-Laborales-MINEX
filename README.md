@@ -355,3 +355,10 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 ## V27.67 — Abreviaturas del promedio de resolución
 - El indicador presenta el promedio en días calendario y días hábiles mediante las abreviaturas **DC** y **DH**.
 - Se conserva el cálculo y los criterios de inclusión de la versión anterior; únicamente cambia el texto mostrado.
+
+
+## V27.68 — Informe disciplinario independiente en Excel
+- Se incorpora una exportación propia desde el módulo Gestión de conflictos y disciplina, independiente del informe general de Relaciones Laborales.
+- El libro respeta el año seleccionado e incluye resumen ejecutivo, procesos por área, tipo de falta, decisiones, evolución anual, antigüedad de pendientes, control de plazos y detalle de procesos de la cohorte.
+- El detalle permite consultar los registros que respaldan los indicadores. El control de plazos conserva los procesos activos y sus días hábiles transcurridos, restantes y fecha límite.
+- Se mantiene la lógica de indicadores del panel: procesos por fecha de inicio, decisiones por fecha de decisión y promedios DC/DH únicamente para procesos con decisión y fechas válidas.
