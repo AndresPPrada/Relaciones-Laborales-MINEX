@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.51';
+const APP_VERSION='27.52';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
