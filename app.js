@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.48';
+const APP_VERSION='27.49';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -581,10 +581,12 @@ function bindCaseForm(existingId, reviewId=null){
     }
     if(last){
       const archive=`${formatDate(last.fecha)} — ${last.editor||'Registro anterior'}: ${last.comentario||''}`;
-      const currentDev=String(d['DESARROLLO DEL CASO']||'').trim();
+      const isDisciplinary=norm(d.REQUERIMIENTO)==='GESTION DE CONFLICTOS Y DISCIPLINA'&&d.TIPO_GESTION_CONFLICTO==='Proceso disciplinario';
+      const developmentField=isDisciplinary?'DISCIPLINA_DESARROLLO':'DESARROLLO DEL CASO';
+      const currentDev=String(d[developmentField]||'').trim();
       const lines=currentDev?currentDev.split(/\n/).map(v=>v.trim()).filter(Boolean):[];
       if(!lines.some(v=>norm(v)===norm(archive))) lines.push(archive);
-      d['DESARROLLO DEL CASO']=lines.join('\n');
+      d[developmentField]=lines.join('\n');
       history.push({fecha:today,editor,comentario:comment});
     }else{
       history.push({fecha:today,editor,comentario:comment});
