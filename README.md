@@ -350,3 +350,8 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - El indicador de promedio de resolución presenta ambos valores: días calendario y días hábiles.
 - El cálculo incluye únicamente procesos iniciados en el año seleccionado que tengan decisión y fechas de inicio y decisión válidas; excluye procesos abiertos.
 - Se conserva el cálculo de días hábiles con exclusión de fines de semana y festivos nacionales configurados.
+
+
+## V27.67 — Abreviaturas del promedio de resolución
+- El indicador presenta el promedio en días calendario y días hábiles mediante las abreviaturas **DC** y **DH**.
+- Se conserva el cálculo y los criterios de inclusión de la versión anterior; únicamente cambia el texto mostrado.
