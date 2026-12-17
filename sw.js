@@ -1,5 +1,5 @@
-const CACHE_NAME = 'minex-shell-v27.65';
-const APP_VERSION = '27.65';
+const CACHE_NAME = 'minex-shell-v27.66';
+const APP_VERSION = '27.66';
 const APP_SHELL = [
   `./?v=${APP_VERSION}`,
   `./index.html?v=${APP_VERSION}`,
