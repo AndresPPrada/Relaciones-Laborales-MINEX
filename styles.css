@@ -356,3 +356,7 @@ html body #caseModal .case-form-layout{display:grid!important;width:100%!importa
 html body #caseModal .form-section.full{grid-column:1/-1!important}
 html body #caseModal .modal-actions{position:static!important;display:flex!important;justify-content:flex-end!important;float:none!important;transform:none!important;width:100%!important;max-width:none!important}
 @media(max-width:760px){html body #caseModal.modal-back>.modal.xwide{top:6px!important;right:6px!important;bottom:6px!important;left:6px!important;padding:12px!important}html body #caseModal .case-form-layout{grid-template-columns:minmax(0,1fr)!important}html body #caseModal .form-section.full{grid-column:1!important}}
+
+/* V27.57 — reducir ligeramente el panel manteniendo el aprovechamiento de pantalla */
+html body #caseModal.modal-back>.modal.xwide{top:28px!important;right:28px!important;bottom:28px!important;left:28px!important;padding:20px!important}
+@media(max-width:760px){html body #caseModal.modal-back>.modal.xwide{top:6px!important;right:6px!important;bottom:6px!important;left:6px!important;padding:12px!important}}
