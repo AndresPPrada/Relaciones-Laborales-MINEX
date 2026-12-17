@@ -1,6 +1,6 @@
 # MINEX | Gestión de Relaciones Laborales
 
-## Versión actual: V27.65 — 17/12/2026
+## Versión actual: V27.66 — 17/12/2026
 
 ## V27.64 — Indicadores visuales disciplinarios
 - Se reorganiza el panel con tarjetas KPI y gráficas de barras para decisiones, áreas y tipos de falta.
@@ -344,3 +344,9 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - El campo Tipo de falta conserva la escritura libre y ofrece sugerencias desplegables con los tipos registrados en procesos disciplinarios anteriores.
 - Al guardar un proceso con un tipo nuevo, este queda disponible automáticamente para próximos registros.
 - Las opciones se construyen a partir de los registros existentes; no se elimina ni modifica el histórico.
+
+
+## V27.66 — Promedio de resolución en días calendario y hábiles
+- El indicador de promedio de resolución presenta ambos valores: días calendario y días hábiles.
+- El cálculo incluye únicamente procesos iniciados en el año seleccionado que tengan decisión y fechas de inicio y decisión válidas; excluye procesos abiertos.
+- Se conserva el cálculo de días hábiles con exclusión de fines de semana y festivos nacionales configurados.
