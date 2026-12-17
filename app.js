@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.53';
+const APP_VERSION='27.54';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -479,7 +479,7 @@ function updateCasesResults(){
 }
 function clearCaseFilters(){state.filters={};state.casesVisible=100;casesPage()}
 function toggleAdvancedFilters(){const g=document.querySelector('.filter-groups');if(g){g.classList.toggle('collapsed');document.querySelector('.filter-card .link-btn').textContent=g.classList.contains('collapsed')?'⌄ Mostrar filtros':'⌃ Ocultar filtros'}}
-function openCase(existing=null){const x=existing||{};document.body.insertAdjacentHTML('beforeend',`<div class="modal-back" id="caseModal"><div class="modal xwide"><div class="modal-head"><div><h2>${existing?'Editar caso':'Nuevo caso'}</h2><p>${existing?'Actualiza información, fechas, observaciones y seguimiento.':'Registra una nueva gestión de Relaciones Laborales.'}</p></div><button class="icon-btn" onclick="closeModal('caseModal')">×</button></div><form id="caseForm">${caseForm(x)}<div class="modal-actions"><button type="button" class="btn" onclick="closeModal('caseModal')">Cancelar</button><button class="btn primary">${existing?'Guardar cambios':'Crear caso'}</button></div></form></div></div>`);bindCaseForm(existing?existing._id:null, existing?existing._reviewId:null)}
+function openCase(existing=null){const x=existing||{};document.body.insertAdjacentHTML('beforeend',`<div class="modal-back" id="caseModal" style="position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,20,36,.58);"><div class="modal xwide" style="box-sizing:border-box;width:96vw;max-width:1600px;max-height:calc(100vh - 24px);overflow:auto;flex:0 1 1600px;padding:22px;"><div class="modal-head"><div><h2>${existing?'Editar caso':'Nuevo caso'}</h2><p>${existing?'Actualiza información, fechas, observaciones y seguimiento.':'Registra una nueva gestión de Relaciones Laborales.'}</p></div><button class="icon-btn" onclick="closeModal('caseModal')">×</button></div><form id="caseForm">${caseForm(x)}<div class="modal-actions" style="position:static!important;display:flex!important;justify-content:flex-end;align-items:center;gap:10px;width:100%;box-sizing:border-box;clear:both;float:none;transform:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #e8edf3;background:#fff;"><button type="button" class="btn" onclick="closeModal('caseModal')">Cancelar</button><button class="btn primary">${existing?'Guardar cambios':'Crear caso'}</button></div></form></div></div>`);bindCaseForm(existing?existing._id:null, existing?existing._reviewId:null)}
 function editCase(id){const x=state.cases.find(y=>y._id===id);if(x)openCase(x)}
 function fieldInput(name,label,value='',type='text',attrs=''){
   const id='f_'+String(name).replace(/[^A-Za-z0-9_]/g,'_');
