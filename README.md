@@ -362,3 +362,9 @@ Cada nueva versión parte de la anterior y conserva los avances existentes. Este
 - El libro respeta el año seleccionado e incluye resumen ejecutivo, procesos por área, tipo de falta, decisiones, evolución anual, antigüedad de pendientes, control de plazos y detalle de procesos de la cohorte.
 - El detalle permite consultar los registros que respaldan los indicadores. El control de plazos conserva los procesos activos y sus días hábiles transcurridos, restantes y fecha límite.
 - Se mantiene la lógica de indicadores del panel: procesos por fecha de inicio, decisiones por fecha de decisión y promedios DC/DH únicamente para procesos con decisión y fechas válidas.
+
+
+## V27.70 — Filtros por categoría en el panel disciplinario
+- Filtros combinables por periodo, área, tipo de falta y decisión.
+- Actualizan indicadores, gráficas, antigüedad, control de plazos y detalle de procesos.
+- Acción para limpiar filtros. Cambiar el periodo reinicia área y tipo de falta para evitar selecciones incompatibles. No se modifican registros.
