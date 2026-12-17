@@ -276,3 +276,38 @@ body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-
 
 /* V27.51: ocultamiento estricto de secciones condicionales */
 #disciplineFollowFields[hidden],#generalFollowFields[hidden],#conflictDisciplineFields[hidden],#disciplinaryDetailFields[hidden],#conflictOtherFields[hidden]{display:none!important}
+
+/* V27.52 — Mantener acciones del formulario dentro del modal */
+#caseModal .modal.xwide{
+ box-sizing:border-box!important;
+ width:min(1200px,calc(100vw - 36px))!important;
+ max-width:calc(100vw - 36px)!important;
+}
+#caseModal .modal.xwide>form{
+ display:block;
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+}
+#caseModal .modal-actions{
+ position:static!important;
+ inset:auto!important;
+ float:none!important;
+ transform:none!important;
+ display:flex!important;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+ align-items:center;
+ width:100%;
+ max-width:100%;
+ box-sizing:border-box;
+ margin:16px 0 0!important;
+ padding:15px 0 0!important;
+ clear:both;
+}
+#caseModal .modal-actions .btn{
+ position:static!important;
+ flex:0 0 auto;
+ margin:0;
+}
+#caseModal .modal.xwide *{box-sizing:border-box}
