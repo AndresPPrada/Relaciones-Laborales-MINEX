@@ -1,5 +1,5 @@
 const DB='minex_rl_v9';
-const APP_VERSION='27.44';
+const APP_VERSION='27.45';
 const SUPABASE_URL='https://mftwqghegbmjszamungd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ppkb2JNNTNXbEn3eaXOx4A_q3g0of-n';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -509,12 +509,12 @@ function caseForm(x){
  <div class="form-section-title">Gestión de conflictos y disciplina</div><div class="formgrid">
   <div class="field"><label>Tipo de gestión</label><select name="TIPO_GESTION_CONFLICTO"><option value="">Seleccionar...</option><option value="Proceso disciplinario" ${x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'selected':''}>Proceso disciplinario</option><option value="Otra" ${x.TIPO_GESTION_CONFLICTO==='Otra'?'selected':''}>Otra</option></select></div>
   <div class="field"><label>Fecha de decisión</label><input type="date" name="DISCIPLINA_FECHA_DECISION" value="${esc(parseDateValue(x.DISCIPLINA_FECHA_DECISION))}"></div>
-  <div class="field full" id="disciplinaryDetailFields" style="display:${x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'':'none'}"><div class="formgrid">
-   <div class="field"><label>Tipo de falta</label><input type="text" name="DISCIPLINA_TIPO_FALTA" value="${esc(x.DISCIPLINA_TIPO_FALTA||'')}" placeholder="Ej. incumplimiento de horario, inobservancia de procedimiento..."></div>
-   <div class="field full"><label>Motivo de citación · hechos y conducta objeto de revisión</label><textarea name="DISCIPLINA_MOTIVO_CITACION" placeholder="Describe los hechos, fechas, deberes presuntamente incumplidos y motivo por el que se cita al trabajador.">${esc(x.DISCIPLINA_MOTIVO_CITACION||'')}</textarea></div>
-   <div class="field full"><label>Desarrollo del proceso · actuaciones, descargos y pruebas</label><textarea name="DISCIPLINA_DESARROLLO" placeholder="Registra la citación, realización de descargos, versión del trabajador, pruebas recaudadas y demás actuaciones.">${esc(x.DISCIPLINA_DESARROLLO||'')}</textarea></div>
+  <div class="field full" id="disciplinaryDetailFields" style="display:${x.TIPO_GESTION_CONFLICTO==='Proceso disciplinario'?'':'none'}"><div class="disciplinary-grid">
+   <div class="field discipline-wide"><label>Tipo de falta</label><input type="text" name="DISCIPLINA_TIPO_FALTA" value="${esc(x.DISCIPLINA_TIPO_FALTA||'')}" placeholder="Ej. incumplimiento de horario, inobservancia de procedimiento..."></div>
+   <div class="field"><label>Motivo de citación · hechos y conducta objeto de revisión</label><textarea name="DISCIPLINA_MOTIVO_CITACION" placeholder="Describe los hechos, fechas, deberes presuntamente incumplidos y motivo por el que se cita al trabajador.">${esc(x.DISCIPLINA_MOTIVO_CITACION||'')}</textarea></div>
+   <div class="field"><label>Desarrollo del proceso · actuaciones, descargos y pruebas</label><textarea name="DISCIPLINA_DESARROLLO" placeholder="Registra la citación, realización de descargos, versión del trabajador, pruebas recaudadas y demás actuaciones.">${esc(x.DISCIPLINA_DESARROLLO||'')}</textarea></div>
    <div class="field"><label>Decisión</label><select name="DISCIPLINA_DECISION"><option value="">Pendiente de decisión</option>${DISCIPLINE_DECISIONS.map(v=>`<option value="${esc(v)}" ${x.DISCIPLINA_DECISION===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
-   <div class="field full"><label>Fundamento de la decisión · por qué se adoptó</label><textarea name="DISCIPLINA_FUNDAMENTO_DECISION" placeholder="Explica los hechos acreditados, pruebas valoradas, argumentos considerados y normas internas aplicadas.">${esc(x.DISCIPLINA_FUNDAMENTO_DECISION||'')}</textarea></div>
+   <div class="field discipline-wide"><label>Fundamento de la decisión · por qué se adoptó</label><textarea name="DISCIPLINA_FUNDAMENTO_DECISION" placeholder="Explica los hechos acreditados, pruebas valoradas, argumentos considerados y normas internas aplicadas.">${esc(x.DISCIPLINA_FUNDAMENTO_DECISION||'')}</textarea></div>
   </div></div>
   <div class="field full" id="conflictOtherFields" style="display:${x.TIPO_GESTION_CONFLICTO==='Otra'?'':'none'}"><label>Descripción de la otra gestión</label><textarea name="CONFLICTO_OTRA_DESCRIPCION" placeholder="Describe brevemente el asunto que no corresponde a un proceso disciplinario.">${esc(x.CONFLICTO_OTRA_DESCRIPCION||'')}</textarea></div>
  </div></div>
